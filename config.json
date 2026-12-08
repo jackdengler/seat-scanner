@@ -1,5 +1,19 @@
 {
   "vapidPublicKey": "BKTvcmjIcSclER25SkHDSxhHGGxYyBfnEf9ZcPjuI1AG57OfBsNAlcABF4R5hV9491m1hflYQbxSzMkLZHLl2a0",
-  "watches": [],
+  "watches": [
+    {
+      "showtimeId": 148599541,
+      "showtimeIso": "2026-12-09T03:00:00.000Z",
+      "label": "ARTIFICIAL Early Access Q&A with Director Luca Guadagnino & Cast — Tue, Dec 8 at 7:00 PM",
+      "theatre": "AMC The Grove 14",
+      "format": "XL at AMC",
+      "watchedSeats": [],
+      "watchedRows": [],
+      "adjacentRequired": 1,
+      "excludeTypes": [
+        "Wheelchair"
+      ]
+    }
+  ],
   "kickedAt": "2026-06-13T01:45:00Z"
 }
