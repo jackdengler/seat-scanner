@@ -13,6 +13,19 @@
       "excludeTypes": [
         "Wheelchair"
       ]
+    },
+    {
+      "showtimeId": 148599542,
+      "showtimeIso": "2026-12-10T03:30:00.000Z",
+      "label": "ARTIFICIAL Early Access Q&A with Director Luca Guadagnino & Cast — Wed, Dec 9 at 7:30 PM",
+      "theatre": "AMC Century City 15",
+      "format": "Laser at AMC",
+      "watchedSeats": [],
+      "watchedRows": [],
+      "adjacentRequired": 1,
+      "excludeTypes": [
+        "Wheelchair"
+      ]
     }
   ],
   "kickedAt": "2026-06-13T01:45:00Z"
