@@ -1,28 +1,17 @@
-# Phone-only showtimes via an iOS Shortcut
+# Get seat checks past AMC's Cloudflare block (hands-off)
 
-AMC's Cloudflare blocks GitHub runners, but an iOS Shortcut's "Get Contents of
-URL" from the phone gets the real page (user-verified: 1.1 MB). So the phone
-fetches, Actions only parses.
+Since Sep 4 every seat-map fetch from GitHub's runners gets
+`http-403:cloudflare-challenge`; watches sit at "first check pending" forever.
 
-- [x] amc.py: build a range listing from already-fetched pages (shared with
-      fetch_showtimes_range)
-- [x] fetch-showtimes.yml: optional `inbox` input → parse data/inbox/<id>.zip
-      instead of fetching; delete the zip with the browse.json commit
-- [x] app.js: Find showtimes → run Shortcut (urls + upload target) → wait for
-      the zip → dispatch with inbox → existing browse.json wait
-- [x] index.html: one-time Shortcut setup steps; remove the Safari bookmark UI
-      and docs/grab.js
-- [x] Tests: unit test for the new amc.py function; local run of the workflow
-      script on a zip; Playwright run of the app flow with GitHub mocked
+- [ ] Experiment on real runners (push-triggered workflow on this branch):
+      stdlib urllib (today) vs curl_cffi Chrome TLS impersonation vs a real
+      browser (Playwright: headless Chromium, headed Chrome under xvfb), on
+      ubuntu / macos / windows runners
+- [ ] Pick the cheapest strategy that reliably returns a parseable seat map
+- [ ] Wire it into amc.fetch_page (fallback order), poll.yml deps
+- [ ] Surface a total block in the app ("blocked by AMC") + one push alert
+      instead of "first check pending" forever
+- [ ] Tests pass; verify on a real poll run against the two live watches
+- [ ] Remove the experiment workflow
 
 ## Review
-- 32 Python unit tests pass (2 new: range listing from pages; blocked page raises).
-- Workflow script run locally on a Shortcut-style zip: out-of-order entries,
-  names "1.html" / "2.html.html" / "10", __MACOSX junk → 3 pages in date
-  order, browse.json written, zip removed; bad inbox id rejected.
-- Playwright (GitHub API mocked): Find showtimes → shortcuts:// URL carries
-  the 3 dated AMC URLs + upload URL + auth; app waits for the upload,
-  dispatches with the same inbox id, renders browse.json; also resumes after
-  a mid-Shortcut reload. No page errors.
-- Not testable here: the Shortcut itself (built by hand on the phone) and
-  GitHub accepting a multi-MB base64 PUT from it.
